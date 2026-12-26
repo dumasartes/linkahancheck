@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="Confira os cômodos e objetos do imóvel entre estadias.">
+    <title>LinkahanCheck</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app-config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="LinkahanCheck, início">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>Linkahan<span class="brand-light">Check</span></span>
+        </a>
+        <span class="topbar-note">Conferência do imóvel</span>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="login-view" class="login-view panel" hidden>
+        <p class="eyebrow">ACESSO SEGURO</p>
+        <h1>Seu inventário, sem complicação.</h1>
+        <p class="muted">Entre com seu e-mail. Enviaremos um link para acessar seus imóveis.</p>
+        <form id="login-form" class="stack">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+          <button class="button button-primary" type="submit">Enviar link de acesso</button>
+        </form>
+        <p class="fine-print">As fotos ficam privadas na sua conta. A análise automática é apenas um auxílio: confirme cada possível diferença.</p>
+      </section>
+
+      <section id="app-view" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">INVENTÁRIO DO IMÓVEL</p>
+            <h1>Olá, vamos conferir?</h1>
+            <p class="muted">Registre os cômodos antes do check-in e compare depois do checkout.</p>
+          </div>
+          <button id="sign-out" class="button button-quiet" type="button">Sair</button>
+        </div>
+
+        <div class="guide panel">
+          <span class="guide-icon" aria-hidden="true">i</span>
+          <p>Para uma comparação mais confiável, fotografe cada cômodo de <strong>três ângulos</strong>. No checkout, repita os mesmos enquadramentos e condições de iluminação.</p>
+        </div>
+
+        <div class="layout">
+          <aside class="panel room-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">SEUS CÔMODOS</p>
+                <h2>Inventário</h2>
+              </div>
+              <span id="room-count" class="count-badge">0</span>
+            </div>
+            <form id="room-form" class="room-form">
+              <label class="sr-only" for="room-name">Nome do cômodo</label>
+              <input id="room-name" name="name" maxlength="60" required placeholder="Ex.: Sala de estar">
+              <button class="button button-primary add-button" type="submit" aria-label="Adicionar cômodo">+</button>
+            </form>
+            <div id="rooms-list" class="rooms-list"></div>
+            <p id="empty-rooms" class="empty-note">Adicione seu primeiro cômodo para começar.</p>
+          </aside>
+
+          <section id="workspace" class="panel workspace" aria-live="polite">
+            <div class="empty-workspace">
+              <span class="empty-illustration" aria-hidden="true">⌂</span>
+              <h2>Escolha um cômodo</h2>
+              <p class="muted">Crie um inventário de referência ou registre as fotos após o checkout.</p>
+            </div>
+          </section>
+        </div>
+        <p class="footer-note">A análise visual pode não detectar itens pequenos, ocultos ou deslocados. Revise as fotos antes de concluir a conferência.</p>
+      </section>
+    </main>
+  </body>
+</html>

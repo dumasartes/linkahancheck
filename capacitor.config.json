@@ -1,0 +1,8 @@
+{
+  "appId": "com.linkahancheck.app",
+  "appName": "LinkahanCheck",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  }
+}

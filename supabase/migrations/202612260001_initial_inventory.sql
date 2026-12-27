@@ -25,6 +25,9 @@ create table public.analyses (
   missing_items jsonb not null default '[]'::jsonb,
   notes text not null default '',
   confidence text not null check (confidence in ('low', 'medium', 'high')),
+  review_status text not null default 'pending'
+    check (review_status in ('pending', 'confirmed_missing', 'not_confirmed', 'reviewed_no_difference')),
+  reviewed_at timestamptz,
   created_at timestamptz not null default now(),
   unique (room_id, angle)
 );
@@ -40,13 +43,37 @@ create policy "Users manage their own rooms"
 
 create policy "Users manage their own room photos"
   on public.room_photos for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.rooms r
+      where r.id = room_photos.room_id and r.user_id = auth.uid()
+    )
+  )
+  with check (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.rooms r
+      where r.id = room_photos.room_id and r.user_id = auth.uid()
+    )
+  );
 
 create policy "Users manage their own analyses"
   on public.analyses for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.rooms r
+      where r.id = analyses.room_id and r.user_id = auth.uid()
+    )
+  )
+  with check (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.rooms r
+      where r.id = analyses.room_id and r.user_id = auth.uid()
+    )
+  );
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('linkahan-photos', 'linkahan-photos', false, 8388608, array['image/jpeg'])

@@ -1,0 +1,17 @@
+{
+  "name": "LinkahanCheck",
+  "short_name": "LinkahanCheck",
+  "description": "Confira os cômodos e objetos do imóvel entre estadias.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "/logo-linkahan.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" stroke="#D4AF37" stroke-width="3.5" fill="#FFFFFF"/>
+  <circle cx="60" cy="60" r="49" stroke="#D32F2F" stroke-width="2.5"/>
+  <path d="M54 44H82M82 44L73 35M82 44L73 53" stroke="#D32F2F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 56H38M38 56L47 47M38 56L47 65" stroke="#B71C1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="84" text-anchor="middle" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.3">Linkahan</text>
+</svg>

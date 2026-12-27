@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --local",
+    "dev:remote": "wrangler dev",
     "deploy": "wrangler deploy",
     "android:add": "cap add android",
     "android:sync": "cap sync android",

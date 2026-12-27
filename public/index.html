@@ -3,9 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f6f7f2">
+    <meta name="theme-color" content="#d4af37">
     <meta name="description" content="Confira os cômodos e objetos do imóvel entre estadias.">
     <title>LinkahanCheck</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/logo-linkahan.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo-linkahan.png">
     <link rel="stylesheet" href="/styles.css">
     <script src="/app-config.js"></script>
     <script type="module" src="/app.js"></script>
@@ -14,7 +17,7 @@
     <main class="shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="LinkahanCheck, início">
-          <span class="brand-mark" aria-hidden="true">L</span>
+          <img class="brand-mark" src="/logo-linkahan.svg" alt="" width="40" height="40">
           <span>Linkahan<span class="brand-light">Check</span></span>
         </a>
         <span class="topbar-note">Conferência do imóvel</span>
@@ -25,11 +28,16 @@
       <section id="login-view" class="login-view panel" hidden>
         <p class="eyebrow">ACESSO SEGURO</p>
         <h1>Seu inventário, sem complicação.</h1>
-        <p class="muted">Entre com seu e-mail. Enviaremos um link para acessar seus imóveis.</p>
+        <p class="muted">Acesse ou crie sua conta para guardar o inventário e as fotos do imóvel.</p>
         <form id="login-form" class="stack">
           <label for="email">E-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
-          <button class="button button-primary" type="submit">Enviar link de acesso</button>
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Pelo menos 8 caracteres">
+          <div class="auth-actions">
+            <button class="button button-primary" type="submit" name="action" value="login">Entrar</button>
+            <button class="button button-secondary" type="submit" name="action" value="signup">Criar conta</button>
+          </div>
         </form>
         <p class="fine-print">As fotos ficam privadas na sua conta. A análise automática é apenas um auxílio: confirme cada possível diferença.</p>
       </section>
